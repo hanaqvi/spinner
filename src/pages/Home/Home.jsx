@@ -1,4 +1,3 @@
-import SearchBar from '../../components/SearchBar/SearchBar';
 import styles from './Home.module.css'
 
 export default function Home() {

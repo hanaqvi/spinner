@@ -6,6 +6,7 @@ import Navbar from "./components/Navbar/Navbar";
 import Home from './pages/Home/Home'
 import SearchResults from "./pages/SearchResults/SearchResults";
 import ReleaseInfo from "./pages/ReleaseInfo/ReleaseInfo";
+import SignUp from "./pages/SignUp/SignUp";
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/search-results" element={<SearchResults />} />
         <Route path="/release-info/:mbid" element={<ReleaseInfo />} />
+        <Route path="/sign-up" element={<SignUp />} />
       </Routes>
     </BrowserRouter>
   )
