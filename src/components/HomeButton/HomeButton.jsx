@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom';
 import styles from './HomeButton.module.css';
-import logo from '../../assets/logo.png';
 
 export default function HomeButton() {
 
