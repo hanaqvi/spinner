@@ -33,6 +33,18 @@
     min-width: 0;
 }
 
+.account {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-left: auto;
+}
+
+.account a {
+    color: #fff;
+    text-decoration: none;
+}
+
 /* Small screens: tighten the spacing */
 @media (max-width: 700px) {
     .navbarList {
