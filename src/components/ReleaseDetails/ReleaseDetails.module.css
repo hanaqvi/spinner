@@ -1,0 +1,21 @@
+.details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 16px;
+    margin: 0;
+}
+
+.row {
+    border-top: 1px solid #333;
+    padding-top: 8px;
+}
+
+.row dt {
+    color: #888;
+    font-size: 0.8rem;
+}
+
+.row dd {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+}

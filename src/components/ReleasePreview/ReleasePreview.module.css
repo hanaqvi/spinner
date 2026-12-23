@@ -1,12 +1,43 @@
 .preview {
     position: sticky;
     top: 80px;
-    width: 400px;
+    width: 320px;
     flex-shrink: 0;
+    margin-left: auto;
+}
+
+.preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
 }
 
 @media (max-width: 1099px) {
     .preview {
         display: none;
     }
+}
+
+.details {
+    margin: 16px 0 0;
+    font-size: 0.875rem;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-top: 1px solid #262626;
+}
+
+.row dt {
+    color: #777;
+}
+
+.row dd {
+    margin: 0;
+    color: #ddd;
+    text-align: right;
 }
