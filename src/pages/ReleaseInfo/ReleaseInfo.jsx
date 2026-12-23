@@ -4,6 +4,7 @@ import { searchArtistById } from "../../api";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import CoverArt from '../../components/CoverArt/CoverArt';
+import ReleaseDetails from '../../components/ReleaseDetails/ReleaseDetails';
 
 function formatLength(ms) {
     if (!ms) return "";
@@ -17,6 +18,7 @@ export default function ReleaseInfo() {
     const { mbid } = useParams();
     const [release, setRelease] = useState(null);
     const [error, setError] = useState(null);
+    const [tab, setTab] = useState("tracklist");
 
     useEffect(() => {
         const fetchData = async () => {
@@ -36,7 +38,7 @@ export default function ReleaseInfo() {
     if (!release) return <p>Loading...</p>;
 
     const artist = release["artist-credit"]?.[0]?.name || "Unknown artist";
-    const trackList = release?.media?.[0]?.tracks ?? [];
+    const trackList = release.media?.flatMap((m) => m.tracks ?? []) ?? [];
 
     return (
         <div className={styles.contentArea}>
@@ -51,11 +53,32 @@ export default function ReleaseInfo() {
                 <div className={styles.details}>
                     <h1 className={styles.title}>{release.title}</h1>
                     <p className={styles.artist}>{artist}</p>
+                    <button type="button" className={styles.logButton}>Log</button>
+                    <div className={styles.info}>
+                        <ReleaseDetails release={release} />
+                    </div>
                 </div>
             </div>
+
             <section className={styles.tracklist}>
-                {trackList.length === 0 ? (
-                    <p>Could not load tracks.</p>
+                <div className={styles.tabs}>
+                    {["tracklist", "reviews"].map((name) => (
+                        <button
+                            key={name}
+                            type="button"
+                            className={tab === name ? styles.activeTab : styles.tab}
+                            aria-pressed={tab === name}
+                            onClick={() => setTab(name)}
+                        >
+                            {name === "tracklist" ? "Tracklist" : "Reviews"}
+                        </button>
+                    ))}
+                </div>
+
+                {tab === "reviews" ? (
+                    <p className={styles.empty}>No reviews yet.</p>
+                ) : trackList.length === 0 ? (
+                    <p className={styles.empty}>Could not load tracks.</p>
                 ) : (
                     <ol className={styles.tracks}>
                         {trackList.map((track) => (
