@@ -1,8 +1,16 @@
 .preview {
     position: sticky;
     top: 80px;
-    width: 400px;
+    width: 320px;
     flex-shrink: 0;
+    margin-left: auto;
+}
+
+.preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
 }
 
 @media (max-width: 1099px) {

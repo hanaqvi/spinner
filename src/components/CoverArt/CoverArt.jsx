@@ -7,7 +7,7 @@ export default function CoverArt({ releaseId, alt = "Album cover", size = 100 })
     return (
         <div
             className={styles.frame}
-            style={{ width: size, height: size }}
+            style={{ width: size, aspectRatio: "1" }}
         >
             {failed ? (
                 <span className={styles.placeholder} aria-label={alt}>♪</span>

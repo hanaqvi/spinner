@@ -14,22 +14,23 @@ export default function SearchResults() {
     const query = searchParams.get('q');
 
     useEffect(() => {
-        const fetchData = async () => {
+        if (!query) return;
+        let cancelled = false;
+
+        const timer = setTimeout(async () => {
+            setHovered(null);
             try {
                 const data = await searchMusic(query, "release");
-                setResults(data);
+                if (!cancelled) setResults(data);
             } catch (e) {
                 console.error(e);
             }
+        }, 0);
+
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
         };
-
-        if (query) {
-
-            console.log("Fetching results for:", query);
-            fetchData();
-            setHovered(null);
-
-        }
     }, [query]);
 
     return (

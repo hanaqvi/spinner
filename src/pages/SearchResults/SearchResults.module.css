@@ -17,16 +17,22 @@
 /* Desktop */
 @media (min-width: 1100px) {
     .contentArea {
-        padding-left: 15rem;
-        padding-right: 0;
+        padding-left: 4rem;
+        /* was 15rem; lower = further left */
+        padding-right: 2rem;
+        /* was 0 */
     }
 }
 
-/* SearchResults.module.css */
 .layout {
     display: flex;
     align-items: flex-start;
-    /* required for sticky to work */
     gap: 32px;
     margin-top: 8px;
+}
+
+/* the results list takes the remaining space and is allowed to shrink */
+.layout> :first-child {
+    flex: 1;
+    min-width: 0;
 }
