@@ -7,6 +7,7 @@ export default function Auth({ mode }) {
     const isSignUp = mode === "signup";
     const navigate = useNavigate();
     const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
     const [busy, setBusy] = useState(false);
@@ -15,10 +16,19 @@ export default function Auth({ mode }) {
         e.preventDefault();
         setBusy(true);
         setMessage("");
-        const credentials = { email, password };
+        if (isSignUp) {
+            const { data: taken, error } = await supabase
+                .from("profiles").select("id").eq("username", username).maybeSingle();
+            if (error || taken) {
+                setBusy(false);
+                setMessage(error ? error.message : "That username is taken.");
+                return;
+            }
+        }
+
         const { data, error } = isSignUp
-            ? await supabase.auth.signUp(credentials)
-            : await supabase.auth.signInWithPassword(credentials);
+            ? await supabase.auth.signUp({ email, password, options: { data: { username } } })
+            : await supabase.auth.signInWithPassword({ email, password });
         setBusy(false);
 
         if (error) setMessage(error.message);
@@ -31,6 +41,16 @@ export default function Auth({ mode }) {
     return (
         <form className={styles.form} onSubmit={handleSubmit}>
             <h1>{title}</h1>
+            {isSignUp && (
+                <label>
+                    Username
+                    <input required autoComplete="username"
+                        pattern="[a-z0-9_]{3,20}"
+                        title="3 to 20 lowercase letters, numbers or underscores"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value.toLowerCase())} />
+                </label>
+            )}
             <label>
                 Email
                 <input type="email" autoComplete="email" required
