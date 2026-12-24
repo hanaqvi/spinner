@@ -7,6 +7,7 @@ import Home from './pages/Home/Home'
 import SearchResults from "./pages/SearchResults/SearchResults";
 import ReleaseInfo from "./pages/ReleaseInfo/ReleaseInfo";
 import Auth from "./pages/Auth/Auth";
+import Profile from "./pages/Profile/Profile";
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
         <Route path="/release-info/:mbid" element={<ReleaseInfo />} />
         <Route path="/login" element={<Auth key="login" mode="login" />} />
         <Route path="/signup" element={<Auth key="signup" mode="signup" />} />
+        <Route path="/u/:username" element={<Profile />} />
       </Routes>
     </BrowserRouter>
   )
