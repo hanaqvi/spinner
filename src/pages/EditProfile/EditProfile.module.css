@@ -1,0 +1,152 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    padding: 2rem 1.5rem 4rem;
+    gap: 1.25rem;
+    text-align: left;
+}
+
+.top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.top h1 {
+    margin: 0;
+    color: #fff;
+}
+
+.top a {
+    color: #999;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    background: #1a1a1a;
+}
+
+.card h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+.card label:not(.button) {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 0.25rem;
+    color: #999;
+    font-size: 0.875rem;
+}
+
+.card input {
+    padding: 0.7rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: #222;
+    color: #fff;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.avatarRow {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #262626;
+    color: #555;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.button,
+.dangerButton {
+    padding: 0.6rem 1.25rem;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button {
+    background: #1db954;
+    color: #000;
+}
+
+.dangerCard {
+    border-color: #5a2a2a;
+}
+
+.dangerButton {
+    background: #c0392b;
+    color: #fff;
+}
+
+.button:disabled,
+.dangerButton:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Hidden visually, but still reachable by keyboard */
+label.button input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.button:focus-visible,
+.button:focus-within,
+.dangerButton:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.hint,
+.message,
+.status {
+    margin: 0;
+    color: #999;
+    font-size: 0.875rem;
+}
+
+.message {
+    color: #ddd;
+}
+
+.status {
+    padding: 2rem;
+    text-align: center;
+}

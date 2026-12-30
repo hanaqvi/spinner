@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import styles from './Navbar.module.css'
 
@@ -10,13 +10,14 @@ export default function Navbar() {
     const [session, setSession] = useState(null)
     const [username, setUsername] = useState(null)
     const userId = session?.user.id
+    const { pathname } = useLocation()
 
     useEffect(() => {
         setUsername(null)
         if (!userId) return
         supabase.from("profiles").select("username").eq("id", userId).maybeSingle()
             .then(({ data }) => setUsername(data?.username ?? null))
-    }, [userId])
+    }, [userId, pathname])
 
     useEffect(() => {
         const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
